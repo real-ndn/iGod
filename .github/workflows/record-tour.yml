@@ -2,7 +2,7 @@ name: Film the tour
 
 # Films the God's Eye tour on real imagery with tools/record-tour.mjs and puts the film on the site,
 # so the Tour button plays it smoothly on any device instead of flying the tour live in 3D.
-# A software GPU takes seconds to paint each frame, so twelve machines film twelve parts at once and
+# A software GPU takes seconds to paint each frame, so sixteen machines film sixteen parts at once and
 # a last step joins them. Runs by itself when the recorder changes; to film again after changing the
 # tour, use Actions → Film the tour → Run workflow.
 
@@ -16,7 +16,7 @@ on:
       size:
         description: 'Frame size'
         required: false
-        default: '1920x1280'
+        default: '2880x1920'
   push:
     branches: [main]
     paths:
@@ -32,9 +32,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PARTS: 12
+  PARTS: 16
   FILM_SECONDS: ${{ inputs.seconds || '0' }}
-  FILM_SIZE: ${{ inputs.size || '1920x1280' }}
+  FILM_SIZE: ${{ inputs.size || '2880x1920' }}
 
 jobs:
   film:

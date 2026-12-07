@@ -9,7 +9,7 @@
 // at once. Every part flies the whole tour from the start on the same clock, so the camera is in exactly
 // the same place, but only loads and paints its own stretch. --assemble joins them.
 //
-//   node tools/record-tour.mjs [siteDir=site] [outDir=tour-out] [--fps 30] [--size 1920x1280] [--seconds N] [--part K/N] [--no-encode]
+//   node tools/record-tour.mjs [siteDir=site] [outDir=tour-out] [--fps 30] [--size 2880x1920] [--seconds N] [--part K/N] [--no-encode]
 //   node tools/record-tour.mjs --assemble partsDir [outDir=tour-out]
 //
 // Writes, in outDir: tour.mp4 (H.264, starts streaming at once), tour.json (when each caption and
@@ -302,11 +302,11 @@ export function encode(list, outDir, desc, posterT, log = console.log) {
   const credit = font ? ['-vf', `drawtext=fontfile=${font}:text='${CREDIT.replace(/[:']/g, (c) => '\\' + c)}':fontsize=${px}:fontcolor=white@0.62:shadowcolor=black@0.7:shadowx=1:shadowy=1:x=w-tw-${px * 1.5}:y=h-th-${px}`] : [];
   if (!font) log('no font found, so the imagery credit is not burned in');
   const run = (crf, max) => spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, ...credit, '-r', String(desc.fps),
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-maxrate', max, '-bufsize', '10M', '-profile:v', 'high',
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-maxrate', max, '-bufsize', '24M', '-profile:v', 'high',
     '-pix_fmt', 'yuv420p', '-g', String(desc.fps * 2), '-movflags', '+faststart', '-tag:v', 'avc1', '-an', out], { stdio: 'inherit' });
-  let r = run(21, '5M');
+  let r = run(22, '12M');
   if (r.status !== 0) throw new Error('ffmpeg failed');
-  if (fs.statSync(out).size > 92e6) { log('over 92 MB, encoding again a little smaller'); r = run(24, '3.8M'); if (r.status !== 0) throw new Error('ffmpeg failed'); }
+  if (fs.statSync(out).size > 160e6) { log('over 160 MB, encoding again a little smaller'); r = run(25, '7M'); if (r.status !== 0) throw new Error('ffmpeg failed'); }
   const still = (t) => { fs.rmSync(poster, { force: true }); spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-ss', t.toFixed(3), '-i', out, '-frames:v', '1', '-vf', 'scale=1280:-2', '-q:v', '3', poster], { stdio: 'inherit' }); return fs.existsSync(poster); };
   if (!still(posterT) && !still(desc.duration / 2) && !still(0)) throw new Error('could not take the poster frame');
   log(`tour.mp4 ${(fs.statSync(out).size / 1e6).toFixed(1)} MB, ${desc.duration} s`);
@@ -322,7 +322,7 @@ async function main() {
     return;
   }
   const [siteDir = 'site', outDir = 'tour-out'] = positional;
-  const fps = +opt('fps', 30), [W, H] = opt('size', '1920x1280').split('x').map(Number), seconds = +opt('seconds', 0);
+  const fps = +opt('fps', 30), [W, H] = opt('size', '2880x1920').split('x').map(Number), seconds = +opt('seconds', 0);
   const [k, N] = opt('part', '0/1').split('/').map(Number);
   if (!(N >= 1 && k >= 0 && k < N)) throw new Error('--part K/N counts K from 0 to N-1');
   fs.mkdirSync(outDir, { recursive: true });
