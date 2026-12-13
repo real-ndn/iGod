@@ -1,6 +1,6 @@
 // ───────────────────────── God's Eye · tour film ─────────────────────────
 // The tour as a pre-recorded film, made on real imagery by tools/record-tour.mjs (see the README).
-// A film plays smoothly on any device, because nothing has to load mid-flight. Milo still narrates
+// A film plays smoothly on any device, because nothing has to load mid-flight. God's Eye still narrates
 // live, in sync with the picture, and when it ends the live globe is waiting at the last stop.
 {
 const $ = GE.$, C = Cesium;
@@ -29,7 +29,7 @@ function caption(c) {
   cap.innerHTML = ''; const s = document.createElement('small'); s.textContent = c.eyebrow || '';
   cap.append(s, document.createTextNode(c.text)); cap.classList.add('on');
 }
-// cues: each stop's caption and Milo's line, at the moment the film reaches it
+// cues: each stop's caption and its narration line, at the moment the film reaches it
 function cues() {
   const v = vid(), m = F.meta; if (!F.open) return;
   while (next < m.chapters.length && v.currentTime >= m.chapters[next].t) {
@@ -104,7 +104,7 @@ F.init = () => {
   e.addEventListener('pointermove', (ev) => { if (F.open && ev.pointerType === 'mouse') wake(); });
   $('filmClose').onclick = (ev) => { ev.stopPropagation(); F.close(false); };
   addEventListener('keydown', (ev) => { if (!F.open) return; if (ev.key === 'Escape') F.close(false); if (ev.key === ' ') { ev.preventDefault(); toggle(); } });
-  // the Tour button or Milo stopping the tour also ends the film
+  // the Tour button or God's Eye stopping the tour also ends the film
   GE.on('camMode', (mode) => { if (F.open && mode !== 'tour') F.close(false); });
   // leaving the app pauses the film; coming back leaves it paused, ready to carry on with a tap
   document.addEventListener('visibilitychange', () => { if (document.hidden && F.open && !v.paused) { v.pause(); e.classList.add('paused'); e.classList.remove('idle'); GE.milo && GE.milo.stopVoice(); } });

@@ -1,7 +1,6 @@
 // ───────────────────────── God's Eye · boot ─────────────────────────
 (async () => {
   const $ = GE.$;
-  GE.CFG.miloOwner = 'Gilberto';
   if (!window.Cesium) { $('bootMsg').textContent = 'The 3D engine did not load. Check the connection and reload.'; return; }
   try { GE.initGlobe(); }
   catch (e) { console.error(e); $('bootMsg').textContent = 'This browser could not start 3D graphics (WebGL).'; return; }

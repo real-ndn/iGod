@@ -1,5 +1,5 @@
-// ───────────────────────── God's Eye · Milo ─────────────────────────
-// A small orb. Tap to talk, hold to type. Local commands always work; with an Anthropic key Milo
+// ───────────────────────── God's Eye · God's Eye ─────────────────────────
+// A small orb. Tap to talk, hold to type. Local commands always work; with an Anthropic key God's Eye
 // thinks with Claude and drives the globe through tools.
 {
 const $ = GE.$, F = GE.fmt, R = Math.PI / 180;
@@ -26,7 +26,7 @@ function openVoice() {
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; SS.speak(u); voiceOpen = true; } catch {}
 }
 for (const t of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(t, openVoice, { capture: true, passive: true });
-// Safari's audio session: "playback" while Milo talks, so the voice isn't muted by the iPad's Silent setting
+// Safari's audio session: "playback" while God's Eye talks, so the voice isn't muted by the iPad's Silent setting
 const audioMode = (t) => { try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch {} };
 
 const milo = (GE.milo = {
@@ -54,7 +54,7 @@ const milo = (GE.milo = {
       voiceT = setTimeout(() => { // nothing came out: try the system default voice once, then say why
         if (began || milo.u !== u || !GE.prefs.voice) return;
         if (!plain && u.voice) return milo.speak(text, true);
-        if (!voiceWarned && GE.device !== 'desktop') { voiceWarned = true; GE.toast("Milo's voice didn't play. Check that sound is up and the iPad isn't muted, then tap the orb.", 7000); }
+        if (!voiceWarned && GE.device !== 'desktop') { voiceWarned = true; GE.toast("The voice didn't play. Check that sound is up and the iPad isn't muted, then tap the orb.", 7000); }
       }, 2600);
     } catch (e) { console.warn(e); }
   },
@@ -227,7 +227,7 @@ async function runTool(name, a) {
   }
   throw new Error('Unknown tool');
 }
-const SYSTEM = () => `You are Milo, ${GE.CFG.miloOwner ? GE.CFG.miloOwner + "'s" : 'the'} personal AI guide inside God's Eye, a live 3D Earth (CesiumJS) with real satellite imagery, terrain, the real sun, satellites, flights, earthquakes and NASA events.
+const SYSTEM = () => `You are God's Eye: the guide inside this app, a live 3D Earth (CesiumJS) with real satellite imagery, terrain, the real sun, satellites, flights, earthquakes and NASA events.
 Voice: calm, warm, curious, a little cinematic. Never gushing. Your words are spoken aloud: at most two short sentences, plain text, no markdown, no lists, no emoji.
 Act, don't narrate: when asked for anything visual, call the tools. Use describe_view when you need to know where the camera is. Chain tools when it helps (for example fly_to then set_time golden_hour).
 Live layers are public feeds: say "live" only for those. If something fails, say so briefly and offer the closest alternative.
@@ -265,5 +265,5 @@ async function handle(text) {
 }
 GE.milo.handle = handle;
 GE.rideSat = ride;
-GE.milo.greet = () => milo.show(GE.keys.anthropic ? "I'm Milo, thinking with Claude. Tap me and say where to go." : "I'm Milo. Tap me and tell me where to go. Hold me to type.");
+GE.milo.greet = () => milo.show(GE.keys.anthropic ? "I'm God's Eye, thinking with Claude. Tap me and say where to go." : "I'm God's Eye. Tap me and tell me where to go. Hold me to type.");
 }

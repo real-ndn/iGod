@@ -112,11 +112,11 @@
   <section><span class="eyebrow">Keys</span><p class="note">Optional. Saved only in this browser.</p>
     <div class="keyrow"><label for="kIon">Cesium ion token</label><input id="kIon" type="password" placeholder="eyJhbGciOi…" spellcheck="false"><small>Free at <a href="https://ion.cesium.com/signup" target="_blank" rel="noopener">ion.cesium.com</a>. Unlocks photoreal 3D cities, world terrain with animated water, and OSM buildings.</small></div>
     <div class="keyrow"><label for="kGoogle">Google Maps API key</label><input id="kGoogle" type="password" placeholder="AIza…" spellcheck="false"><small>Map Tiles API enabled. Loads Google Photorealistic 3D Tiles directly.</small></div>
-    <div class="keyrow"><label for="kAnthropic">Anthropic API key</label><input id="kAnthropic" type="password" placeholder="sk-ant-…" spellcheck="false"><small>Gives Milo a Claude brain that can drive the globe. Calls go straight from this browser to Anthropic.</small></div>
+    <div class="keyrow"><label for="kAnthropic">Anthropic API key</label><input id="kAnthropic" type="password" placeholder="sk-ant-…" spellcheck="false"><small>Gives God's Eye a Claude brain that can drive the globe. Calls go straight from this browser to Anthropic.</small></div>
     <div class="keyrow"><label for="kFirms">NASA FIRMS map key</label><input id="kFirms" type="password" placeholder="32 characters" spellcheck="false"><small>Free at <a href="https://firms.modaps.eosdis.nasa.gov/api/map_key/" target="_blank" rel="noopener">firms.modaps.eosdis.nasa.gov</a>. Live wildfire hotspots from NASA satellites.</small></div>
     <div class="keyrow"><label for="kMly">Mapillary client token</label><input id="kMly" type="password" placeholder="MLY|…" spellcheck="false"><small>Free at <a href="https://www.mapillary.com/dashboard/developers" target="_blank" rel="noopener">mapillary.com</a>. Street-level photos wherever people have captured them.</small></div>
     <div class="keyrow"><label for="kRelay">Flight relay</label><input id="kRelay" type="url" inputmode="url" placeholder="https://ge-flights.you.workers.dev" spellcheck="false" autocapitalize="off"><small>Live flights need it: the public flight feeds block web pages. <a href="https://github.com/real-ndn/iGod#live-flights" target="_blank" rel="noopener">Set one up free</a> in about two minutes.</small></div>
-    <div class="keyrow"><label for="kModel">Milo's model</label><select id="kModel"><option value="claude-haiku-5-5">Claude Haiku 5.5 (fastest)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option></select></div>
+    <div class="keyrow"><label for="kModel">Model</label><select id="kModel"><option value="claude-haiku-5-5">Claude Haiku 5.5 (fastest)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option></select></div>
     <div style="display:flex;gap:8px;margin-top:6px"><button type="button" class="pill pri" id="kSave">Save keys</button><button type="button" class="pill" id="kClear">Forget keys</button></div>
   </section>
   <section><span class="eyebrow">This view</span><div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap"><button type="button" class="pill" id="setHome"><svg class="i"><use href="#i-home"/></svg>Make this home</button><button type="button" class="pill" id="shareView"><svg class="i"><use href="#i-link"/></svg>Copy view link</button></div></section>
@@ -143,8 +143,8 @@
 </footer>
 
 <div id="milo" class="ui">
-  <button type="button" id="orb" aria-label="Talk to Milo (hold for keyboard)" title="Milo: tap to talk, hold to type"><span class="ring"></span><span class="ring b"></span><span class="core"></span></button>
-  <form id="miloForm" class="glass" hidden><input id="miloIn" placeholder="Ask Milo — “fly me to Sedona at sunset”" aria-label="Ask Milo" enterkeyhint="send"><button type="submit" class="pill pri" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button></form>
+  <button type="button" id="orb" aria-label="Talk to God's Eye (hold for keyboard)" title="God's Eye: tap to talk, hold to type"><span class="ring"></span><span class="ring b"></span><span class="core"></span></button>
+  <form id="miloForm" class="glass" hidden><input id="miloIn" placeholder="Ask God's Eye — “fly me to Sedona at sunset”" aria-label="Ask God's Eye" enterkeyhint="send"><button type="submit" class="pill pri" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button></form>
   <div id="miloCap" class="glass" aria-live="polite"></div>
 </div>
 

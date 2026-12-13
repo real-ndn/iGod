@@ -12,9 +12,9 @@
   Optional keys (Settings, saved only in this browser):
     Cesium ion token   photoreal Google 3D cities, Cesium World Terrain with animated water, OSM buildings
     Google Maps key    Google Photorealistic 3D Tiles directly (Map Tiles API)
-    Anthropic key      Milo thinks with Claude and drives the globe through tools
+    Anthropic key      God's Eye thinks with Claude and drives the globe through tools
 
-  Keyboard: / search · M talk to Milo · N north · Esc stop the camera
+  Keyboard: / search · M talk to God's Eye · N north · Esc stop the camera
 -->
 <html lang="en">
 <head>
@@ -456,11 +456,11 @@ body.drawing #globe { cursor: crosshair; }
   <section><span class="eyebrow">Keys</span><p class="note">Optional. Saved only in this browser.</p>
     <div class="keyrow"><label for="kIon">Cesium ion token</label><input id="kIon" type="password" placeholder="eyJhbGciOi…" spellcheck="false"><small>Free at <a href="https://ion.cesium.com/signup" target="_blank" rel="noopener">ion.cesium.com</a>. Unlocks photoreal 3D cities, world terrain with animated water, and OSM buildings.</small></div>
     <div class="keyrow"><label for="kGoogle">Google Maps API key</label><input id="kGoogle" type="password" placeholder="AIza…" spellcheck="false"><small>Map Tiles API enabled. Loads Google Photorealistic 3D Tiles directly.</small></div>
-    <div class="keyrow"><label for="kAnthropic">Anthropic API key</label><input id="kAnthropic" type="password" placeholder="sk-ant-…" spellcheck="false"><small>Gives Milo a Claude brain that can drive the globe. Calls go straight from this browser to Anthropic.</small></div>
+    <div class="keyrow"><label for="kAnthropic">Anthropic API key</label><input id="kAnthropic" type="password" placeholder="sk-ant-…" spellcheck="false"><small>Gives God's Eye a Claude brain that can drive the globe. Calls go straight from this browser to Anthropic.</small></div>
     <div class="keyrow"><label for="kFirms">NASA FIRMS map key</label><input id="kFirms" type="password" placeholder="32 characters" spellcheck="false"><small>Free at <a href="https://firms.modaps.eosdis.nasa.gov/api/map_key/" target="_blank" rel="noopener">firms.modaps.eosdis.nasa.gov</a>. Live wildfire hotspots from NASA satellites.</small></div>
     <div class="keyrow"><label for="kMly">Mapillary client token</label><input id="kMly" type="password" placeholder="MLY|…" spellcheck="false"><small>Free at <a href="https://www.mapillary.com/dashboard/developers" target="_blank" rel="noopener">mapillary.com</a>. Street-level photos wherever people have captured them.</small></div>
     <div class="keyrow"><label for="kRelay">Flight relay</label><input id="kRelay" type="url" inputmode="url" placeholder="https://ge-flights.you.workers.dev" spellcheck="false" autocapitalize="off"><small>Live flights need it: the public flight feeds block web pages. <a href="https://github.com/real-ndn/iGod#live-flights" target="_blank" rel="noopener">Set one up free</a> in about two minutes.</small></div>
-    <div class="keyrow"><label for="kModel">Milo's model</label><select id="kModel"><option value="claude-haiku-5-5">Claude Haiku 5.5 (fastest)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option></select></div>
+    <div class="keyrow"><label for="kModel">Model</label><select id="kModel"><option value="claude-haiku-5-5">Claude Haiku 5.5 (fastest)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option></select></div>
     <div style="display:flex;gap:8px;margin-top:6px"><button type="button" class="pill pri" id="kSave">Save keys</button><button type="button" class="pill" id="kClear">Forget keys</button></div>
   </section>
   <section><span class="eyebrow">This view</span><div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap"><button type="button" class="pill" id="setHome"><svg class="i"><use href="#i-home"/></svg>Make this home</button><button type="button" class="pill" id="shareView"><svg class="i"><use href="#i-link"/></svg>Copy view link</button></div></section>
@@ -487,8 +487,8 @@ body.drawing #globe { cursor: crosshair; }
 </footer>
 
 <div id="milo" class="ui">
-  <button type="button" id="orb" aria-label="Talk to Milo (hold for keyboard)" title="Milo: tap to talk, hold to type"><span class="ring"></span><span class="ring b"></span><span class="core"></span></button>
-  <form id="miloForm" class="glass" hidden><input id="miloIn" placeholder="Ask Milo — “fly me to Sedona at sunset”" aria-label="Ask Milo" enterkeyhint="send"><button type="submit" class="pill pri" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button></form>
+  <button type="button" id="orb" aria-label="Talk to God's Eye (hold for keyboard)" title="God's Eye: tap to talk, hold to type"><span class="ring"></span><span class="ring b"></span><span class="core"></span></button>
+  <form id="miloForm" class="glass" hidden><input id="miloIn" placeholder="Ask God's Eye — “fly me to Sedona at sunset”" aria-label="Ask God's Eye" enterkeyhint="send"><button type="submit" class="pill pri" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button></form>
   <div id="miloCap" class="glass" aria-live="polite"></div>
 </div>
 
@@ -1933,7 +1933,7 @@ K.dive = async (p) => {
 K.tour = async (opts = {}) => {
   if (!opts.live && GE.tourFilm && GE.tourFilm.ready()) return GE.tourFilm.play();
   K.stop(); K.set('tour'); document.body.classList.add('touring');
-  if (!GE.prefs.voice && !opts.quiet) GE.toast("Milo's voice is off. Turn it on in Settings to hear the tour.", 5000);
+  if (!GE.prefs.voice && !opts.quiet) GE.toast("The voice is off. Turn it on in Settings to hear the tour.", 5000);
   const stops = GE.TOUR.map((n) => GE.PLACES.find((p) => p.name === n)).filter(Boolean), H = opts.heights || {};
   for (let i = 0; i < stops.length && K.mode === 'tour'; i++) {
     const p = stops[i], hop = K.hop(cam().positionWC, p, H[p.name], !i);
@@ -2056,7 +2056,7 @@ K.zoom = (f) => {
 
 // ───────────────────────── God's Eye · tour film ─────────────────────────
 // The tour as a pre-recorded film, made on real imagery by tools/record-tour.mjs (see the README).
-// A film plays smoothly on any device, because nothing has to load mid-flight. Milo still narrates
+// A film plays smoothly on any device, because nothing has to load mid-flight. God's Eye still narrates
 // live, in sync with the picture, and when it ends the live globe is waiting at the last stop.
 {
 const $ = GE.$, C = Cesium;
@@ -2085,7 +2085,7 @@ function caption(c) {
   cap.innerHTML = ''; const s = document.createElement('small'); s.textContent = c.eyebrow || '';
   cap.append(s, document.createTextNode(c.text)); cap.classList.add('on');
 }
-// cues: each stop's caption and Milo's line, at the moment the film reaches it
+// cues: each stop's caption and its narration line, at the moment the film reaches it
 function cues() {
   const v = vid(), m = F.meta; if (!F.open) return;
   while (next < m.chapters.length && v.currentTime >= m.chapters[next].t) {
@@ -2160,7 +2160,7 @@ F.init = () => {
   e.addEventListener('pointermove', (ev) => { if (F.open && ev.pointerType === 'mouse') wake(); });
   $('filmClose').onclick = (ev) => { ev.stopPropagation(); F.close(false); };
   addEventListener('keydown', (ev) => { if (!F.open) return; if (ev.key === 'Escape') F.close(false); if (ev.key === ' ') { ev.preventDefault(); toggle(); } });
-  // the Tour button or Milo stopping the tour also ends the film
+  // the Tour button or God's Eye stopping the tour also ends the film
   GE.on('camMode', (mode) => { if (F.open && mode !== 'tour') F.close(false); });
   // leaving the app pauses the film; coming back leaves it paused, ready to carry on with a tap
   document.addEventListener('visibilitychange', () => { if (document.hidden && F.open && !v.paused) { v.pause(); e.classList.add('paused'); e.classList.remove('idle'); GE.milo && GE.milo.stopVoice(); } });
@@ -2588,7 +2588,7 @@ GE.ui.initPanels = () => {
   const pl = $('prefList'), units = document.createElement('div'); units.className = 'chips'; units.style.margin = '9px 0 4px';
   [['metric', 'Metric'], ['imperial', 'Imperial']].forEach(([k, t]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.u = k; b.textContent = t; b.onclick = () => { GE.prefs.units = k; GE.savePrefs(); units.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.u === k)); GE.ui.status && GE.ui.status(); }; units.append(b); });
   units.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.u === GE.prefs.units)); pl.append(units);
-  toggleRow(pl, { key: 'voice', label: "Milo's voice", desc: 'Milo speaks replies and tour lines', color: '#8fd8ff', apply: (on) => { if (!on) GE.milo.stopVoice(); else GE.milo.speak("Milo's voice is on."); } });
+  toggleRow(pl, { key: 'voice', label: "Voice", desc: 'God\'s Eye speaks replies and tour lines', color: '#8fd8ff', apply: (on) => { if (!on) GE.milo.stopVoice(); else GE.milo.speak("The voice is on."); } });
   $('kIon').value = GE.keys.ion; $('kGoogle').value = GE.keys.google; $('kAnthropic').value = GE.keys.anthropic; $('kModel').value = GE.keys.model; $('kFirms').value = GE.keys.firms; $('kMly').value = GE.keys.mapillary; $('kRelay').value = GE.keys.relay;
   // a relay address: https only, no trailing slash (a bare host gets https:// added)
   const cleanRelay = (v) => { v = String(v || '').trim().replace(/\/+$/, ''); if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v; return /^https:\/\/[^\s/]+(\/[^\s]*)?$/i.test(v) ? v : ''; };
@@ -2683,8 +2683,8 @@ RB.init = () => {
 };
 }
 
-// ───────────────────────── God's Eye · Milo ─────────────────────────
-// A small orb. Tap to talk, hold to type. Local commands always work; with an Anthropic key Milo
+// ───────────────────────── God's Eye · God's Eye ─────────────────────────
+// A small orb. Tap to talk, hold to type. Local commands always work; with an Anthropic key God's Eye
 // thinks with Claude and drives the globe through tools.
 {
 const $ = GE.$, F = GE.fmt, R = Math.PI / 180;
@@ -2711,7 +2711,7 @@ function openVoice() {
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; SS.speak(u); voiceOpen = true; } catch {}
 }
 for (const t of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(t, openVoice, { capture: true, passive: true });
-// Safari's audio session: "playback" while Milo talks, so the voice isn't muted by the iPad's Silent setting
+// Safari's audio session: "playback" while God's Eye talks, so the voice isn't muted by the iPad's Silent setting
 const audioMode = (t) => { try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch {} };
 
 const milo = (GE.milo = {
@@ -2739,7 +2739,7 @@ const milo = (GE.milo = {
       voiceT = setTimeout(() => { // nothing came out: try the system default voice once, then say why
         if (began || milo.u !== u || !GE.prefs.voice) return;
         if (!plain && u.voice) return milo.speak(text, true);
-        if (!voiceWarned && GE.device !== 'desktop') { voiceWarned = true; GE.toast("Milo's voice didn't play. Check that sound is up and the iPad isn't muted, then tap the orb.", 7000); }
+        if (!voiceWarned && GE.device !== 'desktop') { voiceWarned = true; GE.toast("The voice didn't play. Check that sound is up and the iPad isn't muted, then tap the orb.", 7000); }
       }, 2600);
     } catch (e) { console.warn(e); }
   },
@@ -2912,7 +2912,7 @@ async function runTool(name, a) {
   }
   throw new Error('Unknown tool');
 }
-const SYSTEM = () => `You are Milo, ${GE.CFG.miloOwner ? GE.CFG.miloOwner + "'s" : 'the'} personal AI guide inside God's Eye, a live 3D Earth (CesiumJS) with real satellite imagery, terrain, the real sun, satellites, flights, earthquakes and NASA events.
+const SYSTEM = () => `You are God's Eye: the guide inside this app, a live 3D Earth (CesiumJS) with real satellite imagery, terrain, the real sun, satellites, flights, earthquakes and NASA events.
 Voice: calm, warm, curious, a little cinematic. Never gushing. Your words are spoken aloud: at most two short sentences, plain text, no markdown, no lists, no emoji.
 Act, don't narrate: when asked for anything visual, call the tools. Use describe_view when you need to know where the camera is. Chain tools when it helps (for example fly_to then set_time golden_hour).
 Live layers are public feeds: say "live" only for those. If something fails, say so briefly and offer the closest alternative.
@@ -2950,13 +2950,12 @@ async function handle(text) {
 }
 GE.milo.handle = handle;
 GE.rideSat = ride;
-GE.milo.greet = () => milo.show(GE.keys.anthropic ? "I'm Milo, thinking with Claude. Tap me and say where to go." : "I'm Milo. Tap me and tell me where to go. Hold me to type.");
+GE.milo.greet = () => milo.show(GE.keys.anthropic ? "I'm God's Eye, thinking with Claude. Tap me and say where to go." : "I'm God's Eye. Tap me and tell me where to go. Hold me to type.");
 }
 
 // ───────────────────────── God's Eye · boot ─────────────────────────
 (async () => {
   const $ = GE.$;
-  GE.CFG.miloOwner = 'Gilberto';
   if (!window.Cesium) { $('bootMsg').textContent = 'The 3D engine did not load. Check the connection and reload.'; return; }
   try { GE.initGlobe(); }
   catch (e) { console.error(e); $('bootMsg').textContent = 'This browser could not start 3D graphics (WebGL).'; return; }

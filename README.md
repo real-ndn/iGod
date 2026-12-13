@@ -1,6 +1,6 @@
 # God's Eye
 
-A live 3D Earth that runs in the browser. It goes from orbit to street level on real satellite imagery and 3D terrain, lit by the real sun. Live layers add satellites, flights, earthquakes and wildfires. A voice guide named Milo can fly the globe for you.
+A live 3D Earth that runs in the browser. It goes from orbit to street level on real satellite imagery and 3D terrain, lit by the real sun. Live layers add satellites, flights, earthquakes and wildfires. God's Eye can fly the globe by voice for you.
 
 **Open it:** **https://real-ndn.github.io/iGod/**
 
@@ -28,7 +28,7 @@ On iPad or iPhone, open the link in Safari and tap Share, then **Add to Home Scr
 - **Camera:** search anywhere, cinematic tour, orbit, dive, road flyover routes, measuring, and street-level photos (Mapillary).
 - **Draw on Earth:** on iPad, Apple Pencil draws glowing strokes on the terrain while your fingers keep moving the map.
 - **Vision modes:** night vision, thermal, noir and cinema.
-- **Milo:** tap the orb to talk, hold it to type. Add an Anthropic key and Claude drives the globe with tools.
+- **Talking to God's Eye:** tap the orb to talk, hold it to type. Add an Anthropic key and Claude drives the globe with tools.
 - **Modes:** User mode for the full map, Creative mode for a clean, cinematic HUD.
 
 ## Optional keys
@@ -39,7 +39,7 @@ Add these in **Settings**. They're saved only in your browser.
 | --- | --- |
 | Cesium ion token (free) | Photoreal 3D cities, world terrain with animated water, 3D buildings |
 | Google Maps API key | Google Photorealistic 3D Tiles directly |
-| Anthropic API key | Milo thinks with Claude |
+| Anthropic API key | God's Eye thinks with Claude |
 | NASA FIRMS map key (free) | Wildfire hotspots straight from NASA |
 | Mapillary client token (free) | Street-level photos |
 | Flight relay (free, see below) | Live flights |
@@ -68,7 +68,7 @@ Nothing needs setting up. If you ever switch Settings → Pages → Source to **
 
 ## The tour film
 
-Tap **Tour** and God's Eye plays a film of the tour, recorded ahead of time on the real imagery, so it plays smoothly on any device. Milo narrates over it live, captions follow along, and when it ends the live globe is waiting exactly where the film stops. Tap the film to show the ✕, and tap again to pause. The ✕ ends the tour at the stop on screen. If the film can't load, the tour flies live in 3D instead, and asking Milo for the "live tour" always does.
+Tap **Tour** and God's Eye plays a film of the tour, recorded ahead of time on the real imagery, so it plays smoothly on any device. God's Eye narrates over it live, captions follow along, and when it ends the live globe is waiting exactly where the film stops. Tap the film to show the ✕, and tap again to pause. The ✕ ends the tour at the stop on screen. If the film can't load, the tour flies live in 3D instead, and asking God's Eye for the "live tour" always does.
 
 `.github/workflows/record-tour.yml` makes the film with `tools/record-tour.mjs`:
 
