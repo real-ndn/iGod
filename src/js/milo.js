@@ -16,6 +16,8 @@ let voiceOpen = false, voiceWarned = false, voiceT = 0, lastCancel = -1e9;
 const cancelVoice = () => { lastCancel = performance.now(); try { SS && SS.cancel(); } catch {} };
 function pickVoice() {
   const all = (SS && SS.getVoices()) || [], want = (navigator.language || 'en-US').toLowerCase();
+  const saved = GE.store.get('voiceName', ''), chosen = saved && all.find((v) => v.name === saved); // the voice picked in Settings
+  if (chosen) return chosen;
   const en = all.filter((v) => /^en/i.test(v.lang) && !NOVELTY.test(v.name));
   const mine = en.filter((v) => v.lang.toLowerCase().replace('_', '-') === want), pool = mine.length ? mine : en;
   return pool.find((v) => /premium|enhanced|natural/i.test(v.name)) || pool.find((v) => /samantha|daniel|aaron|evan|ava|zoe|karen|moira|google us english|google uk english male/i.test(v.name)) || pool.find((v) => v.default) || pool[0] || null;

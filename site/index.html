@@ -2589,6 +2589,20 @@ GE.ui.initPanels = () => {
   [['metric', 'Metric'], ['imperial', 'Imperial']].forEach(([k, t]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.u = k; b.textContent = t; b.onclick = () => { GE.prefs.units = k; GE.savePrefs(); units.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.u === k)); GE.ui.status && GE.ui.status(); }; units.append(b); });
   units.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.u === GE.prefs.units)); pl.append(units);
   toggleRow(pl, { key: 'voice', label: "Voice", desc: 'God\'s Eye speaks replies and tour lines', color: '#8fd8ff', apply: (on) => { if (!on) GE.milo.stopVoice(); else GE.milo.speak("The voice is on."); } });
+  // the voice: the device's English voices; "Automatic" lets God's Eye choose the best one
+  const vrow = document.createElement('div'); vrow.style.cssText = 'display:flex;align-items:center;gap:10px;margin:8px 0 2px;font-size:14px';
+  const vlab = document.createElement('span'); vlab.textContent = 'Voice'; vlab.style.flex = '1';
+  const vsel = document.createElement('select'); vsel.id = 'voicePick'; vsel.style.cssText = 'max-width:62%;font:inherit;padding:6px 8px;border-radius:8px;background:#0c1220;color:inherit;border:1px solid #334';
+  vrow.append(vlab, vsel); pl.append(vrow);
+  const fillVoices = () => {
+    const all = (window.speechSynthesis && speechSynthesis.getVoices()) || [], cur = GE.store.get('voiceName', '');
+    const en = all.filter((v) => /^en/i.test(v.lang) && !/\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|bad news|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|junior|kathy|ralph|fred)\b/i.test(v.name));
+    vsel.innerHTML = ''; vsel.append(new Option('Automatic (best on this device)', ''));
+    en.forEach((v) => vsel.append(new Option(v.name + ' (' + v.lang + ')', v.name)));
+    vsel.value = en.some((v) => v.name === cur) ? cur : '';
+  };
+  vsel.onchange = () => { GE.store.set('voiceName', vsel.value); if (GE.prefs.voice) GE.milo.speak('This is my voice.'); };
+  fillVoices(); if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', fillVoices);
   $('kIon').value = GE.keys.ion; $('kGoogle').value = GE.keys.google; $('kAnthropic').value = GE.keys.anthropic; $('kModel').value = GE.keys.model; $('kFirms').value = GE.keys.firms; $('kMly').value = GE.keys.mapillary; $('kRelay').value = GE.keys.relay;
   // a relay address: https only, no trailing slash (a bare host gets https:// added)
   const cleanRelay = (v) => { v = String(v || '').trim().replace(/\/+$/, ''); if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v; return /^https:\/\/[^\s/]+(\/[^\s]*)?$/i.test(v) ? v : ''; };
@@ -2701,6 +2715,8 @@ let voiceOpen = false, voiceWarned = false, voiceT = 0, lastCancel = -1e9;
 const cancelVoice = () => { lastCancel = performance.now(); try { SS && SS.cancel(); } catch {} };
 function pickVoice() {
   const all = (SS && SS.getVoices()) || [], want = (navigator.language || 'en-US').toLowerCase();
+  const saved = GE.store.get('voiceName', ''), chosen = saved && all.find((v) => v.name === saved); // the voice picked in Settings
+  if (chosen) return chosen;
   const en = all.filter((v) => /^en/i.test(v.lang) && !NOVELTY.test(v.name));
   const mine = en.filter((v) => v.lang.toLowerCase().replace('_', '-') === want), pool = mine.length ? mine : en;
   return pool.find((v) => /premium|enhanced|natural/i.test(v.name)) || pool.find((v) => /samantha|daniel|aaron|evan|ava|zoe|karen|moira|google us english|google uk english male/i.test(v.name)) || pool.find((v) => v.default) || pool[0] || null;
