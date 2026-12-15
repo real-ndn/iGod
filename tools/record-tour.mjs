@@ -304,9 +304,9 @@ export function encode(list, outDir, desc, posterT, log = console.log) {
   const run = (crf, max) => spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, ...credit, '-r', String(desc.fps),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-maxrate', max, '-bufsize', '24M', '-profile:v', 'high',
     '-pix_fmt', 'yuv420p', '-g', String(desc.fps * 2), '-movflags', '+faststart', '-tag:v', 'avc1', '-an', out], { stdio: 'inherit' });
-  let r = run(22, '12M');
+  let r = run(24, '5M');
   if (r.status !== 0) throw new Error('ffmpeg failed');
-  if (fs.statSync(out).size > 160e6) { log('over 160 MB, encoding again a little smaller'); r = run(25, '7M'); if (r.status !== 0) throw new Error('ffmpeg failed'); }
+  if (fs.statSync(out).size > 90e6) { log('over 90 MB, encoding again a little smaller'); r = run(26, '3.5M'); if (r.status !== 0) throw new Error('ffmpeg failed'); }
   const still = (t) => { fs.rmSync(poster, { force: true }); spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-ss', t.toFixed(3), '-i', out, '-frames:v', '1', '-vf', 'scale=1280:-2', '-q:v', '3', poster], { stdio: 'inherit' }); return fs.existsSync(poster); };
   if (!still(posterT) && !still(desc.duration / 2) && !still(0)) throw new Error('could not take the poster frame');
   log(`tour.mp4 ${(fs.statSync(out).size / 1e6).toFixed(1)} MB, ${desc.duration} s`);
