@@ -40,6 +40,7 @@ GE.ui.initPanels = () => {
   toggleRow(live, { key: 'quakes', label: 'Earthquakes', desc: 'USGS, M2.5+, past week', color: '#ff8f45', count: 'quakes', apply: (on) => GE.live.quakes.enable(on) });
   toggleRow(live, { key: 'fires', label: 'Wildfire hotspots', desc: 'NASA FIRMS satellites, last 24 h', color: '#ff6a3d', count: 'fires', apply: (on) => GE.live.fires.enable(on) });
   toggleRow(live, { key: 'events', label: 'Natural events', desc: 'NASA EONET: volcanoes, storms, big fires', color: '#b39dff', count: 'events', apply: (on) => GE.live.events.enable(on) });
+  toggleRow(live, { key: 'flood', label: 'Flood memory', desc: 'Your wash crossings, saved on this device', color: '#5aa9ff', apply: (on) => GE.flood.enable(on) });
   $('toolMeasure').onclick = () => { GE.ui.sheet(null); GE.measure.toggle(true); };
   $('toolDraw').onclick = () => { GE.ui.sheet(null); GE.draw.toggle(true); };
 

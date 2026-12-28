@@ -168,6 +168,15 @@ body.creative #nav { opacity: .55; } body.creative #nav:hover { opacity: 1; }
 #cFacts dd small { display: block; font-size: 11px; color: var(--mute); font-weight: 400; }
 #cFacts dd.gold { color: var(--gold); }
 #cActs { display: flex; flex-wrap: wrap; gap: 6px; }
+#floodPanel { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); top: calc(var(--st) + 60px); width: min(360px, calc(100% - 24px)); max-height: 70vh; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 9px; }
+#floodPanel[hidden] { display: none; }
+#floodPanel > * { flex: none; }
+#floodPanel header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#floodPanel label, #floodPanel small { font-size: 11.5px; color: var(--mute); }
+#floodPanel input { min-height: 36px; padding: 6px 10px; border-radius: 9px; border: 1px solid var(--line); background: rgba(0, 0, 0, .3); font-size: 16px; max-width: 100%; }
+#floodPanel .warn { margin: 0; font-size: 12.5px; color: var(--gold); }
+#floodPanel .rec { display: flex; flex-direction: column; gap: 3px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; }
+#floodPanel .rec img { width: 100%; border-radius: 9px; }
 .pill { height: 32px; padding: 0 12px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, .075); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
 .pill:hover { background: rgba(255, 255, 255, .13); }
 .pill.pri { background: var(--acc); color: #071018; }

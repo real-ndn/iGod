@@ -8,7 +8,7 @@
   GE.scene.canvas.addEventListener('pointerdown', () => (GE.touched = true), { once: true });
   GE.cam.init(); GE.ui.initPicking(); GE.ui.initNav(); GE.ui.initPanels(); GE.ui.initCinema();
   GE.L.roads.show = GE.prefs.roads;
-  GE.labels.init(); GE.labels.enable(GE.prefs.labels); GE.history.init(); GE.draw.init(); GE.street.init();
+  GE.labels.init(); GE.labels.enable(GE.prefs.labels); GE.history.init(); GE.draw.init(); GE.street.init(); GE.flood.init();
   GE.applySunEverywhere(); GE.applyShadows();
   GE.applyMode(GE.prefs.mode); GE.ui.syncMode(); document.fonts && document.fonts.ready.then(() => GE.ui.syncMode());
   GE.applyTerrain();

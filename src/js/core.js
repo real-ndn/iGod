@@ -58,7 +58,7 @@ GE.keys = Object.assign({ ion: '', google: '', anthropic: '', model: 'claude-hai
 GE.prefs = Object.assign({
   mode: 'user', base: 'satellite', detail: 'ultra', units: 'metric', voice: true,
   labels: true, roads: true, terrain: true, relief: 1, lights: true, sunEverywhere: false, shadows: false, buildings: false,
-  borders: true, sats: false, starlink: false, flights: false, quakes: true, events: false, fires: false, vision: 'normal',
+  borders: true, sats: false, starlink: false, flights: false, quakes: true, events: false, fires: false, flood: true, vision: 'normal',
 }, GE.store.get('prefs', {}));
 GE.savePrefs = () => GE.store.set('prefs', GE.prefs);
 const home = GE.store.get('home', null); if (home) GE.CFG.home = home;

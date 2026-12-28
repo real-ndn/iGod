@@ -78,6 +78,7 @@ function choose(r) {
   GE.cam.flyTo({ lon: r.lon, lat: r.lat, heading: 0, pitch: -38, range: RANGE[r.kind] || (r.tag === 'lat, lon' ? 2500 : 1300) });
 }
 GE.ui = { choose };
+GE.ui.openCard = (o) => openCard(o);
 
 // ── Card ───────────────────────────────────────────────────
 const card = $('card');
@@ -142,6 +143,7 @@ GE.ui.showPlace = async (p, opts = {}) => {
       { label: 'Drive here', icon: 'route', fn: () => GE.ui.routeTo(p) },
       { label: 'Street level', icon: 'person', fn: () => GE.street.open(p.lon, p.lat) },
       { label: 'Then & now', icon: 'history', fn: async () => { GE.toast('Searching the imagery archive for this spot…', 3000); try { const list = await GE.history.localDates(p.lon, p.lat); if (!list.length) return GE.toast('No archived changes here. Zoom in closer and try again.'); GE.history.show(list[list.length - 1]); GE.history.setCompare(true); GE.toast(`Left: ${list[list.length - 1].date.slice(0, 4)}. Right: today. Drag the divider.`, 5000); } catch { GE.toast('The imagery archive did not answer.'); } } },
+      { label: 'Flood mark', icon: 'target', fn: () => GE.flood.addAt(p) },
       { label: 'Share', icon: 'link', fn: () => GE.copy(GE.ui.linkFor(p.lat, p.lon, 1800, 0, -90), 'Link to this spot copied') },
     ],
     coords: [p.lat, p.lon],
@@ -224,6 +226,7 @@ GE.ui.initPicking = () => {
     const picked = GE.scene.pick(e.position), id = picked && picked.id;
     const meta = id && (id.ge || (id.kind ? id : null));
     if (meta) {
+      if (meta.kind === 'flood') return GE.flood.show(meta.id);
       if (meta.kind === 'sat') return GE.ui.showSat(meta.s);
       if (meta.kind === 'flight' && meta.f) return GE.ui.showFlight(meta.f);
       if (meta.kind === 'quake') return GE.ui.showQuake(meta);

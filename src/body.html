@@ -74,6 +74,8 @@
   <button type="button" id="fsBtn" aria-label="Full screen" title="Full screen"><svg class="i"><use href="#i-expand"/></svg></button>
 </nav>
 
+<aside id="floodPanel" class="ui glass" hidden aria-label="Flood memory"></aside>
+
 <aside id="card" class="ui glass" hidden aria-live="polite">
   <header><div><span class="eyebrow" id="cKind">Place</span><h2 id="cTitle">—</h2><div id="cSub"></div></div><button type="button" id="cClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></header>
   <dl id="cFacts"></dl>
@@ -99,6 +101,11 @@
   </section>
   <section id="ovList"><span class="eyebrow" style="margin-bottom:4px">Map</span></section>
   <section id="liveList"><span class="eyebrow" style="margin-bottom:4px">Live Earth</span></section>
+  <section><span class="eyebrow">Flood memory</span>
+    <p class="note">Mark a wash crossing, then log how high it got after a storm. Records stay on this device.</p>
+    <div class="row-wrap"><button type="button" class="pill pri" id="floodAdd">Mark this spot</button><button type="button" class="pill" id="floodExport">Export records</button></div>
+    <div class="chips" id="floodList" style="margin-top:9px"></div>
+  </section>
   <section><span class="eyebrow">Tools</span><div class="row-wrap" style="margin-top:9px"><button type="button" class="pill" id="toolMeasure"><svg class="i"><use href="#i-ruler"/></svg>Measure</button><button type="button" class="pill" id="toolDraw"><svg class="i"><use href="#i-pen"/></svg>Draw on Earth</button></div></section>
   <section><span class="eyebrow">Vision</span><div class="chips" id="visionChips" style="margin-top:9px">
     <button type="button" class="chip" data-vision="normal">Normal</button><button type="button" class="chip" data-vision="nv">Night vision</button><button type="button" class="chip" data-vision="thermal">Thermal</button><button type="button" class="chip" data-vision="mono">Noir</button><button type="button" class="chip" data-vision="cinema">Cinema</button>
