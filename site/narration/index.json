@@ -1,0 +1,38 @@
+{
+ "Old Town Cottonwood": {
+  "file": "old-town-cottonwood.mp3",
+  "text": "Welcome home. This is Old Town Cottonwood, in Arizona's Verde Valley, where the Verde River winds by beneath tall, shady trees."
+ },
+ "Jerome": {
+  "file": "jerome.mp3",
+  "text": "Up on Cleopatra Hill rests Jerome. Once a busy copper town, its old buildings still cling to the slope, about five thousand feet up."
+ },
+ "Cathedral Rock": {
+  "file": "cathedral-rock.mp3",
+  "text": "This is Cathedral Rock, in Sedona. Wind and water slowly shaped its red sandstone spires over millions of years."
+ },
+ "Grand Canyon": {
+  "file": "grand-canyon.mp3",
+  "text": "The Grand Canyon. Take a slow breath. It runs about a mile deep, and its walls hold nearly two billion years of Earth's story."
+ },
+ "Horseshoe Bend": {
+  "file": "horseshoe-bend.mp3",
+  "text": "Near Page, the Colorado River makes this graceful turn, flowing quietly about a thousand feet below the overlook."
+ },
+ "Mount Everest": {
+  "file": "mount-everest.mp3",
+  "text": "Now, far across the world, Mount Everest. At eight thousand, eight hundred and forty-nine meters, it is the highest point above sea level."
+ },
+ "Matterhorn": {
+  "file": "matterhorn.mp3",
+  "text": "Here is the Matterhorn, between Switzerland and Italy. Over ages, glaciers carved this mountain into its sharp, four-sided peak."
+ },
+ "Manhattan": {
+  "file": "manhattan.mp3",
+  "text": "And finally, Manhattan. More than one and a half million people call this narrow island home."
+ },
+ "outro": {
+  "file": "outro.mp3",
+  "text": "That was the tour. Wherever you'd like to go next, just tell me."
+ }
+}
