@@ -55,6 +55,14 @@ jobs:
         run: |
           mkdir -p site/tour
           if gh release download tour --dir site/tour --pattern tour.mp4 --pattern tour.json --pattern poster.jpg --clobber; then
+            # GitHub refuses a pushed file over 100 MB: keep the film that's already published instead
+            if [ -f site/tour/tour.mp4 ] && [ "$(stat -c %s site/tour/tour.mp4)" -ge 100000000 ]; then
+              echo "::warning::The new tour film is over 100 MB, so the published one stays."
+              rm -rf site/tour && mkdir -p site/tour
+              if git fetch -q --depth 1 origin gh-pages; then
+                for f in tour.mp4 tour.json poster.jpg; do git show "FETCH_HEAD:tour/$f" > "site/tour/$f"; done
+              fi
+            fi
             ls -la site/tour
           else
             echo "No tour film yet, so the Tour button flies the tour live in 3D."
