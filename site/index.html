@@ -2082,9 +2082,42 @@ const BASE = 'tour/';
 F.ready = () => !!(F.meta && F.meta.chapters && F.meta.duration);
 // tour.json is a few hundred bytes; the film itself only streams once you tap Tour
 F.load = async () => {
+  loadVoice();
   try { const m = await GE.fetchJSON(BASE + 'tour.json', { timeout: 8000 }); if (m && m.chapters && m.duration && m.file) F.meta = m; } catch {}
   return F.ready();
 };
+
+// ── the recorded narrator ──────────────────────────────────
+// Clips are fetched whole (so the service worker keeps them for offline) and played through one audio element,
+// which the Tour tap unlocks. Without them, the device's own voice reads the captions as before.
+const clips = {}, player = new Audio();
+const SILENCE = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
+let voiced = false; // a clip is partway through
+async function loadVoice() {
+  try {
+    const index = await GE.fetchJSON('narration/index.json', { timeout: 8000 });
+    await Promise.all(Object.entries(index).map(async ([name, c]) => {
+      const r = await fetch('narration/' + c.file); if (r.ok) clips[name] = { text: c.text, url: URL.createObjectURL(await r.blob()) };
+    }));
+  } catch {}
+}
+function unlock() {
+  voiced = false;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+  player.src = SILENCE; const p = player.play(); if (p && p.catch) p.catch(() => {});
+}
+function narrate(name, text) {
+  const clip = clips[name];
+  player.pause(); voiced = false;
+  if (!GE.prefs.voice) return;
+  if (!clip) return GE.milo && GE.milo.speak(text);
+  GE.milo && GE.milo.stopVoice();
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+  player.src = clip.url; voiced = true;
+  const p = player.play(); if (p && p.catch) p.catch((e) => { if (e.name !== 'AbortError') { voiced = false; GE.milo && GE.milo.speak(clip.text); } });
+}
+function hush() { player.pause(); GE.milo && GE.milo.stopVoice(); }
+player.addEventListener('ended', () => (voiced = false));
 
 const el = () => $('film'), vid = () => $('filmVideo');
 let raf = 0, next = 0, idleT = 0, startT = 0, landed = null, warmed = false;
@@ -2105,8 +2138,9 @@ function caption(c) {
 function cues() {
   const v = vid(), m = F.meta; if (!F.open) return;
   while (next < m.chapters.length && v.currentTime >= m.chapters[next].t) {
-    const c = m.chapters[next++]; landed = c.name || landed; caption(c);
-    if (c.text) GE.milo && GE.milo.speak(c.text);
+    const c = m.chapters[next++]; landed = c.name || landed;
+    const text = (clips[c.name] && clips[c.name].text) || c.text; caption({ ...c, text });
+    if (text) narrate(c.name, text);
   }
   if (!warmed && m.duration - v.currentTime < 8) warm();
   raf = requestAnimationFrame(cues);
@@ -2115,14 +2149,14 @@ function cues() {
 function wake() { const e = el(); e.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => !vid().paused && e.classList.add('idle'), 2600); }
 function toggle() {
   const v = vid(), e = el(); wake();
-  if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); e.classList.remove('paused'); }
-  else { v.pause(); e.classList.add('paused'); GE.milo && GE.milo.stopVoice(); }
+  if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); e.classList.remove('paused'); if (voiced && GE.prefs.voice) player.play().catch(() => {}); }
+  else { v.pause(); e.classList.add('paused'); hush(); }
 }
 
 F.play = () => {
   if (F.open || !F.ready()) return;
   const m = F.meta, e = el(), v = vid();
-  GE.cam.stop(); GE.cam.set('tour');
+  unlock(); GE.cam.stop(); GE.cam.set('tour');
   F.open = true; next = 0; landed = null; warmed = false; caption(null);
   e.hidden = false; e.classList.remove('playing', 'paused', 'idle'); requestAnimationFrame(() => e.classList.add('on'));
   const src = BASE + m.file + '?v=' + encodeURIComponent(m.recorded || '');
@@ -2154,12 +2188,15 @@ F.close = (finished, quiet) => {
   } else if (!quiet && landed) {
     const p = GE.PLACES.find((x) => x.name === landed); if (p) GE.cam.toPlace(p, { duration: 0 });
   }
-  if (!finished) GE.milo && GE.milo.stopVoice();
+  if (!finished) { voiced = false; hush(); }
   caption(null); e.classList.remove('on');
   setTimeout(() => { if (!F.open) e.hidden = true; }, 750);
   if (GE.cam.mode === 'tour') GE.cam.stop();
   GE.scene.requestRender();
-  if (finished) GE.milo && GE.milo.say('That was the tour. Tell me where to go next.');
+  if (finished) {
+    const line = clips.outro ? clips.outro.text : 'That was the tour. Tell me where to go next.';
+    GE.milo && GE.milo.show(line); narrate('outro', line);
+  }
 };
 
 F.init = () => {
@@ -2179,7 +2216,7 @@ F.init = () => {
   // the Tour button or God's Eye stopping the tour also ends the film
   GE.on('camMode', (mode) => { if (F.open && mode !== 'tour') F.close(false); });
   // leaving the app pauses the film; coming back leaves it paused, ready to carry on with a tap
-  document.addEventListener('visibilitychange', () => { if (document.hidden && F.open && !v.paused) { v.pause(); e.classList.add('paused'); e.classList.remove('idle'); GE.milo && GE.milo.stopVoice(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && F.open && !v.paused) { v.pause(); e.classList.add('paused'); e.classList.remove('idle'); hush(); } });
 };
 }
 

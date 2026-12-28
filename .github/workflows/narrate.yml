@@ -1,0 +1,38 @@
+# Records the tour narration and publishes it with the site.
+name: Record the narration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/narrate.py, tools/narration.json, .github/workflows/narrate.yml]
+permissions:
+  contents: write
+  actions: write
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Record
+        run: |
+          pip install kokoro-onnx==0.4.9 soundfile==0.13.1
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fsSL -o "$RUNNER_TEMP/kokoro.onnx" "$base/kokoro-v1.0.onnx"
+          curl -fsSL -o "$RUNNER_TEMP/voices.bin" "$base/voices-v1.0.bin"
+          python3 tools/narrate.py "$RUNNER_TEMP/kokoro.onnx" "$RUNNER_TEMP/voices.bin"
+          python3 build.py
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/static/narration site
+          git diff --cached --quiet && exit 0
+          git commit -qm "Record the tour narration"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh workflow run pages.yml
